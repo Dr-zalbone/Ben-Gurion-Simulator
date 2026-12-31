@@ -1,6 +1,6 @@
 (() => {
   const app = document.getElementById('app'), root = document.documentElement;
-  const KIND = { history: 'What really happened', whatif: 'What if? This did not happen', lost: 'You did not last' };
+  const KIND = { history: 'כך היה באמת', whatif: 'מה אם? זה לא קרה', lost: 'לא החזקת מעמד' };
   const ICON = {
     ship: 'M4 25h32l-5 9H9zM19 4h2v19h-2zM22 6l11 15H22zM18 9v12H7z',
     shield: 'M20 3l14 5v11c0 9-6 15-14 18C12 34 6 28 6 19V8z',
@@ -37,13 +37,13 @@
   function title() {
     mode = 'title'; setLook(null, 2);
     const s = load(), found = s.found || [];
-    show(`<div class="title"><header><h1>Mandate</h1><p class="years">Palestine, 1917–1948</p>
-      <p>One land, three sides and thirty years of impossible choices. Swipe left or right to decide. If any of your four meters runs empty or fills up, your time in power is over.</p></header>
+    show(`<div class="title"><header><h1>המנדט</h1><p class="years">פלשתינה (א״י), 1917–1948</p>
+      <p>ארץ אחת, שלושה צדדים ושלושים שנה של החלטות בלתי אפשריות. מחליקים ימינה או שמאלה כדי להחליט. אם אחד מארבעת המדדים מתרוקן או מתמלא, השלטון שלכם נגמר.</p></header>
       <div class="sides">${Object.entries(SIDES).map(([k, v]) => {
         const all = Engine.endings(k, SIDES);
-        return `<button class="side" data-go="${k}" data-side="${k}"><span class="art">${portrait(v.you)}</span><span class="txt"><h2>${v.name}</h2><strong>${v.role}</strong><p>${v.intro}</p><span class="found">${all.filter(e => found.includes(e.id)).length} of ${all.length} endings found</span></span></button>`;
+        return `<button class="side" data-go="${k}" data-side="${k}"><span class="art">${portrait(v.you)}</span><span class="txt"><h2>${v.name}</h2><strong>${v.role}</strong><p>${v.intro}</p><span class="found">נמצאו ${all.filter(e => found.includes(e.id)).length} מתוך ${all.length} סופים</span></span></button>`;
       }).join('')}</div>
-      <div class="row"><button class="btn alt" data-p="people">People</button><button class="btn alt" data-p="endings">Endings</button><button class="btn alt" data-p="about">About and sources</button><button class="btn alt" data-notes aria-pressed="${!s.noNotes}">History notes: ${s.noNotes ? 'off' : 'on'}</button></div></div>`);
+      <div class="row"><button class="btn alt" data-p="people">דמויות</button><button class="btn alt" data-p="endings">סופים</button><button class="btn alt" data-p="about">על המשחק ומקורות</button><button class="btn alt" data-notes aria-pressed="${!s.noNotes}">הערות היסטוריות: ${s.noNotes ? 'כבויות' : 'פועלות'}</button></div></div>`);
     on('[data-go]', e => begin(e.dataset.go));
     on('[data-p]', e => pages[e.dataset.p]());
     on('[data-notes]', () => { const s = load(); s.noNotes = !s.noNotes; save(s); title(); app.querySelector('[data-notes]').focus(); });
@@ -53,7 +53,7 @@
     g = Engine.start(side, SIDES, CARDS);
     setLook(side, 1);
     show(`<div class="game"><div class="meters">${SIDES[side].meters.map(([n, i]) => `<div class="meter" role="meter" aria-label="${n}" aria-valuemin="0" aria-valuemax="100"><span class="dot"></span><div class="ico">${icon(i, 'off')}${icon(i, 'on')}</div>${n}<span class="chg"></span></div>`).join('')}</div>
-      <div class="when"><b></b><div class="track"><i></i></div><button data-quit>Quit</button></div>
+      <div class="when"><b></b><div class="track"><i></i></div><button data-quit>יציאה</button></div>
       <div class="say" aria-live="polite"><h2></h2><p></p></div><div class="stage"></div><div class="opts"></div></div>`);
     on('[data-quit]', title);
     meters(); ask();
@@ -91,7 +91,7 @@
     $('.when b').textContent = c.d;
     $('.track i').style.width = Math.min(100, (c.y - 1917.5) / 30.87 * 100) + '%';
     $('.say').classList.remove('long');
-    $('.say h2').textContent = p.n + (p.real ? '' : ' (invented)');
+    $('.say h2').textContent = p.n + (p.real ? '' : ' (דמות בדויה)');
     $('.say p').textContent = c.t;
     $('.stage').innerHTML = `<div class="card in"><div class="disc"></div>${portrait(c.who)}<div class="who"><b>${p.n}</b><span>${p.r}</span></div><div class="pick"></div></div>`;
     $('.opts').innerHTML = `<button data-d="L"></button><button data-d="R"></button>`;
@@ -122,10 +122,10 @@
   function note(c) {
     mode = 'note'; busy = false;
     $('.say').classList.add('long');
-    $('.say h2').textContent = 'What really happened';
+    $('.say h2').textContent = 'מה קרה באמת';
     $('.say p').textContent = c.h;
-    $('.stage').innerHTML = `<div class="card note in"><div class="disc"></div><div class="yr">${Math.floor(c.y)}</div><p>You chose: ${g.log[g.log.length - 1].label}</p></div>`;
-    $('.opts').innerHTML = '<button class="go">Continue</button>';
+    $('.stage').innerHTML = `<div class="card note in"><div class="disc"></div><div class="yr">${Math.floor(c.y)}</div><p>בחרת: ${g.log[g.log.length - 1].label}</p></div>`;
+    $('.opts').innerHTML = '<button class="go">המשך</button>';
     $('.go').onclick = () => fly('R', next);
     drag($('.card'), d => fly(d, next));
   }
@@ -154,40 +154,40 @@
     mode = 'page';
     const e = g.ending, s = load(), last = g.log[g.log.length - 1];
     s.found = [...new Set([...(s.found || []), e.id])]; save(s);
-    const side = g.side, m = e.kind === 'lost' && `${SIDES[side].meters[e.meter][0]} ${e.hi ? 'filled up' : 'ran out'} in ${last.d}.`;
-    show(`<div class="page"><div class="top"><h1 tabindex="-1">${e.title}</h1><p>${KIND[e.kind]}. ${m || 'You reached the end of the Mandate.'}</p></div><div class="in"><p class="big">${e.t}</p>
-      ${e.real ? `<p class="real"><b>${e.kind === 'history' ? 'Afterwards' : 'In reality'}:</b> ${e.real}</p>` : ''}
-      <div class="row"><button class="btn" data-a>Play again</button><button class="btn alt" data-b>Choose another side</button><button class="btn alt" data-c>Endings</button></div>
-      <h2>Your record</h2><ol class="log">${g.log.map(l => `<li><b>${l.d}: ${l.label}</b><span>${l.h}</span></li>`).join('')}</ol></div></div>`);
+    const side = g.side, m = e.kind === 'lost' && `המדד ״${SIDES[side].meters[e.meter][0]}״ ${e.hi ? 'התמלא' : 'התרוקן'} (${last.d}).`;
+    show(`<div class="page"><div class="top"><h1 tabindex="-1">${e.title}</h1><p>${KIND[e.kind]}. ${m || 'הגעת לסוף המנדט.'}</p></div><div class="in"><p class="big">${e.t}</p>
+      ${e.real ? `<p class="real"><b>${e.kind === 'history' ? 'ומה אחר כך' : 'במציאות'}:</b> ${e.real}</p>` : ''}
+      <div class="row"><button class="btn" data-a>לשחק שוב</button><button class="btn alt" data-b>לבחור צד אחר</button><button class="btn alt" data-c>סופים</button></div>
+      <h2>ההחלטות שלך</h2><ol class="log">${g.log.map(l => `<li><b>${l.d}: ${l.label}</b><span>${l.h}</span></li>`).join('')}</ol></div></div>`);
     $('h1').focus({ preventScroll: true });
     on('[data-a]', () => begin(side)); on('[data-b]', title); on('[data-c]', pages.endings);
   }
 
   function page(h, sub, body) {
     mode = 'page'; setLook(null, 2);
-    show(`<div class="page"><div class="top"><h1 tabindex="-1">${h}</h1><p>${sub}</p></div><div class="in">${body}<div class="row"><button class="btn" data-b>Back to start</button></div></div></div>`);
+    show(`<div class="page"><div class="top"><h1 tabindex="-1">${h}</h1><p>${sub}</p></div><div class="in">${body}<div class="row"><button class="btn" data-b>חזרה להתחלה</button></div></div></div>`);
     $('h1').focus({ preventScroll: true });
     on('[data-b]', title);
   }
-  const GROUPS = [['Zionist movement', 'jewish', 'bengurion', 'rivka'], ['Arab leaders and villagers', 'arab', 'musakazim', 'abusalim'], ['British officials and officers', 'british', 'allenby', 'pym']];
+  const GROUPS = [['התנועה הציונית', 'jewish', 'bengurion', 'rivka'], ['מנהיגים וכפריים ערבים', 'arab', 'musakazim', 'abusalim'], ['פקידים וקצינים בריטים', 'british', 'allenby', 'pym']];
   const pages = {
     people() {
       const ids = Object.keys(PEOPLE);
-      page('People', 'Most of these people were real. Their lines in the game are written for it, and are not quotations.', GROUPS.map(([h, side, a, b]) =>
-        `<h2>${h}</h2><div class="people" data-side="${side}">${ids.slice(ids.indexOf(a), ids.indexOf(b) + 1).map(id => { const p = PEOPLE[id]; return `<article><div class="pic">${portrait(id)}</div><div><h3>${p.n}</h3><p class="r">${p.r}${p.real ? '' : '. Invented'}</p><p>${p.bio}</p></div></article>`; }).join('')}</div>`).join(''));
+      page('דמויות', 'רוב האנשים כאן היו אמיתיים. הדברים שהם אומרים נכתבו למשחק, ואינם ציטוטים.', GROUPS.map(([h, side, a, b]) =>
+        `<h2>${h}</h2><div class="people" data-side="${side}">${ids.slice(ids.indexOf(a), ids.indexOf(b) + 1).map(id => { const p = PEOPLE[id]; return `<article><div class="pic">${portrait(id)}</div><div><h3>${p.n}</h3><p class="r">${p.r}${p.real ? '' : '. דמות בדויה'}</p><p>${p.bio}</p></div></article>`; }).join('')}</div>`).join(''));
     },
     endings() {
       const found = load().found || [];
-      page('Endings', 'Each side has the ending that history took, some that it did not, and eight ways to fall early.', Object.keys(SIDES).map(k =>
-        `<h2>${SIDES[k].name}</h2><ul class="ends">${Engine.endings(k, SIDES).map(e => found.includes(e.id) ? `<li>${e.title}<small>${{ history: 'What really happened', whatif: 'What if?', lost: 'Fell early' }[e.kind]}</small></li>` : `<li class="no">Not found yet<small>${{ history: 'What really happened', whatif: 'What if?', lost: 'Falls early' }[e.kind]}</small></li>`).join('')}</ul>`).join(''));
+      page('סופים', 'לכל צד יש הסוף שקרה באמת, כמה סופים שלא קרו, ושמונה דרכים ליפול מוקדם.', Object.keys(SIDES).map(k =>
+        `<h2>${SIDES[k].name}</h2><ul class="ends">${Engine.endings(k, SIDES).map(e => found.includes(e.id) ? `<li>${e.title}<small>${{ history: 'כך היה באמת', whatif: 'מה אם?', lost: 'נפילה מוקדמת' }[e.kind]}</small></li>` : `<li class="no">עוד לא נמצא<small>${{ history: 'כך היה באמת', whatif: 'מה אם?', lost: 'נפילה מוקדמת' }[e.kind]}</small></li>`).join('')}</ul>`).join(''));
     },
     about() {
-      page('About and sources', 'A class project on the years before Israel\'s declaration of independence.', `
-        <h2>How to play</h2><p>Drag the card left or right, press a button, or use the arrow keys (once to preview, again to confirm). A dot above a meter shows that a choice will change it, and a larger dot means a larger change. It does not say which way.</p>
-        <h2>What is real</h2><p>The dates and events are real, and the "What really happened" notes describe them. The conversations are invented, and so are the characters marked as invented. The meters turn complicated lives into four numbers, which is a game's shortcut and not a historical claim.</p>
-        <p>Your choices can lead to things that never happened. Those endings are labelled "What if?".</p>
-        <h2>Where people disagree</h2><p>Israelis and Palestinians often remember these years differently: what one calls the War of Independence, the other calls the Nakba. Historians also disagree, for example about why Palestinians left in 1948 and about what each side could have accepted. The notes point out some of these debates.</p>
-        <h2>Further reading</h2><ul class="plain"><li>Tom Segev, <i>One Palestine, Complete</i></li><li>Rashid Khalidi, <i>The Iron Cage</i></li><li>Benny Morris, <i>1948: A History of the First Arab-Israeli War</i></li><li>Walid Khalidi (ed.), <i>All That Remains</i></li><li>Anita Shapira, <i>Ben-Gurion: Father of Modern Israel</i></li><li>Primary sources: the Balfour Declaration (1917), the Peel Commission report (1937), the 1939 White Paper, UN Resolution 181 (1947) and Israel's Declaration of Independence (1948)</li></ul>`);
+      page('על המשחק ומקורות', 'פרויקט כיתתי על השנים שקדמו להכרזת העצמאות של מדינת ישראל.', `
+        <h2>איך משחקים</h2><p>גוררים את הקלף ימינה או שמאלה, לוחצים על כפתור, או משתמשים במקשי החצים (לחיצה אחת לתצוגה מקדימה, לחיצה נוספת לאישור). נקודה מעל מדד מראה שהבחירה תשנה אותו, ונקודה גדולה מסמנת שינוי גדול. היא לא מגלה לאיזה כיוון.</p>
+        <h2>מה אמיתי</h2><p>התאריכים והאירועים אמיתיים, וההערות ״מה קרה באמת״ מתארות אותם. השיחות בדויות, וכך גם הדמויות שמסומנות כבדויות. המדדים הופכים חיים מורכבים לארבעה מספרים. זה קיצור דרך של משחק, ולא טענה היסטורית.</p>
+        <p>הבחירות יכולות להוביל לדברים שלא קרו מעולם. הסופים האלה מסומנים ״מה אם?״.</p>
+        <h2>על מה חלוקים</h2><p>ישראלים ופלסטינים זוכרים לא פעם את השנים האלה בצורה שונה: מה שאלה קוראים לו מלחמת העצמאות, אלה קוראים לו הנכבה. גם היסטוריונים חלוקים, למשל בשאלה מדוע עזבו הפלסטינים ב-1948 ומה כל צד יכול היה לקבל. ההערות מציינות כמה מהוויכוחים האלה.</p>
+        <h2>לקריאה נוספת</h2><ul class="plain"><li>תום שגב, <i>ימי הכלניות</i></li><li>רשיד ח׳אלידי, <bdi><i>The Iron Cage</i></bdi></li><li>בני מוריס, <i>1948</i></li><li>וליד ח׳אלידי (עורך), <bdi><i>All That Remains</i></bdi></li><li>אניטה שפירא, <bdi><i>Ben-Gurion: Father of Modern Israel</i></bdi></li><li>מקורות ראשוניים: הצהרת בלפור (1917), דוח ועדת פיל (1937), הספר הלבן (1939), החלטה 181 של האו״ם (1947) ומגילת העצמאות (1948)</li></ul>`);
     },
   };
   title();

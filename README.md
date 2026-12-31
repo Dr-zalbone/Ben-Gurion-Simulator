@@ -1,38 +1,42 @@
-# Mandate: Palestine 1917–1948
+<div dir="rtl">
 
-A browser history game in the style of *Lapse* and *Reigns*, made for a history class on the years before Israel's declaration of independence. Play as David Ben-Gurion, as a Palestinian Arab leader or as a British official. Swipe to decide, keep four meters away from empty and full, and try to last until May 1948.
+# המנדט: פלשתינה (א״י), 1917–1948
 
-- 3 sides, 94 event cards and 38 endings
-- A "What really happened" note after every card, and a full record at the end
-- Works on phones and computers, with touch, mouse or arrow keys
+משחק היסטוריה לדפדפן בסגנון Lapse ו-Reigns, שנוצר לשיעור היסטוריה על השנים שקדמו להכרזת העצמאות. משחקים בתור דוד בן-גוריון, מנהיג ערבי-פלסטיני או פקיד בריטי. מחליקים כדי להחליט, שומרים שארבעת המדדים לא יתרוקנו ולא יתמלאו, ומנסים להחזיק מעמד עד מאי 1948.
 
-## Play it locally
+- 3 צדדים, 94 קלפי אירועים ו-38 סופים
+- הערת ״מה קרה באמת״ אחרי כל קלף, וסיכום מלא בסוף
+- עובד בטלפון ובמחשב, עם מגע, עכבר או מקשי חצים
 
-Open `index.html` in a browser. There is nothing to install or build.
+## לשחק במחשב
 
-## Put it on GitHub Pages
+פותחים את `index.html` בדפדפן. אין מה להתקין.
 
-1. Merge these files into the `main` branch.
-2. In the repository, open **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**, then `main` and `/ (root)`, and save.
+## להעלות ל-GitHub Pages
 
-The game appears after a minute or two at `https://<username>.github.io/<repository>/`.
+1. ממזגים את הקבצים לענף `main`.
+2. במאגר, נכנסים אל **Settings → Pages**.
+3. תחת **Build and deployment** בוחרים **Deploy from a branch**, אחר כך `main` ו-`/ (root)`, ושומרים.
 
-## Put it on itch.io
+המשחק יופיע אחרי דקה או שתיים בכתובת `https://<username>.github.io/<repository>/`.
 
-1. Make a zip with `index.html` at its top level: `zip -r mandate.zip index.html style.css js fonts`
-2. Create a project with **Kind of project: HTML**, upload the zip and tick **This file will be played in the browser**.
-3. Set the size to 960 × 640, and turn on the mobile friendly and fullscreen options.
+## להעלות ל-itch.io
 
-## Change it
+1. יוצרים קובץ zip שבו `index.html` נמצא ברמה העליונה: `zip -r mandate.zip index.html style.css js fonts`
+2. יוצרים פרויקט מסוג **HTML**, מעלים את הקובץ ומסמנים **This file will be played in the browser**.
+3. קובעים גודל 960 × 640, ומפעילים את האפשרויות mobile friendly ו-fullscreen.
 
-- `js/content.js`: every card, choice, meter change, history note and ending. The format is explained at the top.
-- `js/people.js`: characters, biographies and portraits.
-- `js/engine.js`: the rules. Raise or lower `difficulty` to change how hard the game is.
-- `node test.js`: checks the content and plays thousands of games to confirm that every ending can be reached.
+## לשנות את המשחק
 
-## Sources and accuracy
+- `js/content.js`: כל הקלפים, הבחירות, ההערות והסופים. המבנה מוסבר בראש הקובץ.
+- `js/people.js`: הדמויות, הביוגרפיות והציורים.
+- `js/engine.js`: החוקים. הערך `difficulty` קובע את רמת הקושי.
+- `node test.js`: בודק את התוכן ומשחק אלפי משחקים כדי לוודא שאפשר להגיע לכל הסופים.
 
-Dates and events are real. Dialogue is invented, some characters are invented (and marked), and endings labelled "What if?" did not happen. Check any fact against a book or primary source before citing it. Further reading is listed in the game under **About and sources**.
+## מקורות ודיוק
 
-Fonts: Josefin Sans and Alegreya Sans, under the SIL Open Font License (see `fonts/`).
+התאריכים והאירועים אמיתיים. הדיאלוגים בדויים, חלק מהדמויות בדויות (ומסומנות), וסופים שמסומנים ״מה אם?״ לא קרו. לפני שמצטטים עובדה, כדאי לבדוק אותה בספר או במקור ראשוני. רשימת קריאה נמצאת במשחק, תחת **על המשחק ומקורות**.
+
+גופנים: Secular One ו-Assistant, ברישיון SIL Open Font License (ראו `fonts/`).
+
+</div>

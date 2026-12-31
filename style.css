@@ -1,6 +1,7 @@
-@font-face { font-family: Josefin; src: url(fonts/josefin.woff2) format('woff2'); font-weight: 100 700; font-display: swap; }
-@font-face { font-family: Alegreya; src: url(fonts/alegreya-400.woff2) format('woff2'); font-weight: 400; font-display: swap; }
-@font-face { font-family: Alegreya; src: url(fonts/alegreya-700.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: Secular; src: url(fonts/secular-latin.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: Secular; src: url(fonts/secular-hebrew.woff2) format('woff2'); font-weight: 400; font-display: swap; unicode-range: U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+@font-face { font-family: Assistant; src: url(fonts/assistant-latin.woff2) format('woff2'); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: Assistant; src: url(fonts/assistant-hebrew.woff2) format('woff2'); font-weight: 200 800; font-display: swap; unicode-range: U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
 
 :root {
   --ink: #1d2a33; --paper: #f4ead2; --panel: #fbf5e6; --rule: #cdbd97; --soft: #5b5a4c;
@@ -19,8 +20,8 @@
 
 * { box-sizing: border-box; margin: 0; }
 html, body { height: 100%; }
-body { font: 400 18px/1.4 Alegreya, 'Segoe UI', sans-serif; color: var(--ink); background: var(--sky1); overflow-x: hidden; }
-h1, h2, h3, .cap { font-family: Josefin, 'Century Gothic', sans-serif; font-weight: 700; line-height: 1.05; text-wrap: balance; }
+body { font: 400 17px/1.45 Assistant, 'Segoe UI', Arial, sans-serif; color: var(--ink); background: var(--sky1); overflow-x: hidden; }
+h1, h2, h3, .cap { font-family: Secular, 'Segoe UI', Arial, sans-serif; font-weight: 400; line-height: 1.15; text-wrap: balance; }
 button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; touch-action: manipulation; }
 :focus-visible { outline: 3px solid #f0a63a; outline-offset: 3px; }
 
@@ -33,11 +34,11 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 /* Title */
 .title { width: min(1000px, 100%); margin: auto; display: grid; gap: 22px; }
 .title header { color: #fff; text-align: center; }
-.title h1 { font-size: clamp(3rem, 13vw, 6.5rem); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 4px; }
+.title h1 { font-size: clamp(3rem, 13vw, 6.5rem); margin-bottom: 4px; }
 .title header p { font-size: 1.15rem; max-width: 34em; margin: 8px auto 0; text-wrap: balance; }
-.title .years { font: 600 1.35rem Josefin, sans-serif; letter-spacing: .12em; margin: 0 auto; }
+.title .years { font: 400 1.35rem Secular, sans-serif; margin: 0 auto; }
 .sides { display: grid; gap: 14px; grid-template-columns: repeat(3, 1fr); }
-.side { padding: 0; display: flex; flex-direction: column; text-align: left; background: var(--panel); border-radius: 6px; overflow: hidden; transition: transform .2s; }
+.side { padding: 0; display: flex; flex-direction: column; text-align: start; background: var(--panel); border-radius: 6px; overflow: hidden; transition: transform .2s; }
 .side:hover { transform: translateY(-5px); }
 .side .art { background: var(--accent); height: 200px; display: flex; justify-content: center; align-items: end; }
 .side .art svg { height: 188px; width: auto; }
@@ -68,7 +69,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 @keyframes chg { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
 
 .when { display: flex; align-items: center; gap: 12px; color: #fff; }
-.when b { font: 700 1.2rem Josefin, sans-serif; white-space: nowrap; padding-top: 4px; }
+.when b { font: 400 1.2rem Secular, sans-serif; white-space: nowrap; }
 .when .track { flex: 1; height: 4px; border-radius: 2px; background: #ffffff55; }
 .when .track i { display: block; height: 100%; border-radius: 2px; background: #fff; transition: width .6s; }
 .when button { color: #fff; min-height: 40px; padding: 0 4px; text-decoration: underline; text-underline-offset: 3px; }
@@ -84,14 +85,15 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .card .disc { position: absolute; left: 50%; bottom: -22%; width: 112%; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; background: #ffffff26; }
 .card > svg { position: absolute; bottom: 0; left: 0; width: 100%; height: 93%; }
 .card .who { position: absolute; left: 0; right: 0; bottom: 0; padding: 9px 12px 7px; background: var(--ink); color: #fff; text-align: center; line-height: 1.15; }
-.card .who b { display: block; font: 700 1.05rem Josefin, sans-serif; }
+.card .who b { display: block; font: 400 1.05rem Secular, sans-serif; }
 .card .who span { font-size: .95rem; color: #d9d2bf; }
 .card .pick { position: absolute; top: 0; left: 0; right: 0; padding: 14px 16px; background: var(--ink); color: #fff; font-weight: 700; font-size: 1.12rem; line-height: 1.2; opacity: 0; pointer-events: none; }
 .card.note { display: flex; flex-direction: column; justify-content: center; align-items: center; color: #fff; text-align: center; padding: 16px; }
-.card.note .yr { font: 700 clamp(4rem, 22vw, 6.2rem)/.9 Josefin, sans-serif; position: relative; }
+.card.note .yr { font: 400 clamp(4rem, 22vw, 6.2rem)/.9 Secular, sans-serif; position: relative; }
 .card.note p { position: relative; max-width: 15em; margin-top: 10px; }
-.opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.opts button { min-height: 62px; padding: 8px 12px; background: var(--panel); border-radius: 6px; font-weight: 700; line-height: 1.18; font-size: 1.05rem; }
+/* The left button is always the left swipe, even in a right-to-left page. */
+.opts { direction: ltr; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.opts button { direction: rtl; min-height: 62px; padding: 8px 12px; background: var(--panel); border-radius: 6px; font-weight: 700; line-height: 1.18; font-size: 1.05rem; }
 .opts button:hover, .opts button.sel { background: var(--ink); color: #fff; }
 .opts .go { grid-column: 1 / -1; background: var(--ink); color: #fff; }
 
@@ -137,6 +139,6 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .ends { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
 .ends li { padding: 10px 12px; border-radius: 6px; background: #eadfbf; } .ends li.no { color: var(--soft); background: none; box-shadow: inset 0 0 0 1px var(--rule); }
 .ends small { display: block; font-size: .93rem; color: var(--soft); }
-.page ul.plain { padding-left: 1.2em; } .page ul.plain li { margin: 4px 0; }
+.page ul.plain { padding-inline-start: 1.2em; } .page ul.plain li { margin: 4px 0; }
 
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } .meter .chg { opacity: 0; } }
